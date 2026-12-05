@@ -29,6 +29,7 @@ $registration_tag: #a40000;
   --muted: #738091;
   --line: #e4ddd3;
   --accent: #d95b00;
+  --link: #b84d00;
   --sidebar: #202a35;
   --sidebar-muted: #9eabb7;
 }
@@ -40,6 +41,7 @@ $registration_tag: #a40000;
   --ink: #f6f1e9;
   --muted: #a5b0ba;
   --line: #3b444d;
+  --link: #f29a55;
   --sidebar: #11171d;
   --sidebar-muted: #aab5bf;
 }
@@ -141,6 +143,18 @@ body {
 
 .auth-card .text-h4 {
   letter-spacing: -0.04em;
+}
+
+// The browser's default link blue is unreadable on the dark card
+.auth-card a {
+  color: var(--link);
+  font-weight: 600;
+}
+
+// Quasar's default hint color is a dark grey meant for light backgrounds;
+// error messages keep their red, set by a more specific Quasar rule
+.q-field__bottom {
+  color: var(--muted);
 }
 
 .chat-page {
