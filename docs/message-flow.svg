@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#26364a"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#d95b00"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #1d2733; }
+      .sub { font-size: 13px; fill: #5b6878; }
+      .head { font-size: 14px; font-weight: 700; fill: #1d2733; }
+      .headsub { font-size: 12px; fill: #5b6878; }
+      .life { stroke: #93a3b8; stroke-width: 1.5; stroke-dasharray: 5 5; }
+      .msg { stroke: #26364a; stroke-width: 2; fill: none; }
+      .ret { stroke: #26364a; stroke-width: 2; fill: none; stroke-dasharray: 7 5; }
+      .push { stroke: #d95b00; stroke-width: 2.5; fill: none; }
+      .label { font-size: 13px; fill: #1d2733; paint-order: stroke; stroke: #ffffff; stroke-width: 6px; }
+      .code { font-size: 12px; fill: #3c4856; font-family: Consolas, Menlo, monospace; paint-order: stroke; stroke: #ffffff; stroke-width: 6px; }
+      .note { fill: #fff6ee; stroke: #e0a271; }
+      .notetext { font-size: 12px; fill: #3c4856; }
+    </style>
+  </defs>
+  <rect width="1000" height="700" fill="#ffffff"/>
+  <text x="20" y="34" class="title">BeBe: sending a message in real time</text>
+  <text x="20" y="56" class="sub">alice writes "hi @bob" in channel #7. bob is online with the app in the background; carol is offline.</text>
+
+  <!-- Participants -->
+  <rect x="40" y="76" width="140" height="48" rx="8" fill="#fff6ee" stroke="#d95b00"/>
+  <text x="110" y="97" text-anchor="middle" class="head">alice</text>
+  <text x="110" y="114" text-anchor="middle" class="headsub">browser, sender</text>
+  <rect x="290" y="76" width="140" height="48" rx="8" fill="#f3f6fa" stroke="#26364a"/>
+  <text x="360" y="97" text-anchor="middle" class="head">AdonisJS API</text>
+  <text x="360" y="114" text-anchor="middle" class="headsub">REST + Socket.IO</text>
+  <rect x="490" y="76" width="140" height="48" rx="8" fill="#f3f6fa" stroke="#26364a"/>
+  <text x="560" y="97" text-anchor="middle" class="head">PostgreSQL</text>
+  <text x="560" y="114" text-anchor="middle" class="headsub">database</text>
+  <rect x="690" y="76" width="140" height="48" rx="8" fill="#fff6ee" stroke="#d95b00"/>
+  <text x="760" y="97" text-anchor="middle" class="head">bob</text>
+  <text x="760" y="114" text-anchor="middle" class="headsub">online, app hidden</text>
+  <rect x="850" y="76" width="130" height="48" rx="8" fill="#fff6ee" stroke="#d95b00"/>
+  <text x="915" y="97" text-anchor="middle" class="head">carol</text>
+  <text x="915" y="114" text-anchor="middle" class="headsub">offline</text>
+
+  <line x1="110" y1="124" x2="110" y2="680" class="life"/>
+  <line x1="360" y1="124" x2="360" y2="680" class="life"/>
+  <line x1="560" y1="124" x2="560" y2="680" class="life"/>
+  <line x1="760" y1="124" x2="760" y2="680" class="life"/>
+  <line x1="915" y1="124" x2="915" y2="680" class="life"/>
+
+  <!-- 1 -->
+  <path d="M110 160 H358" class="msg" marker-end="url(#a)"/>
+  <text x="235" y="152" text-anchor="middle" class="label">1  POST /channels/7/messages</text>
+  <text x="235" y="178" text-anchor="middle" class="code">{ body: "hi @bob" }</text>
+
+  <!-- 2 -->
+  <rect x="250" y="192" width="220" height="40" rx="6" class="note"/>
+  <text x="360" y="209" text-anchor="middle" class="notetext">2  is alice a member? (channel_access)</text>
+  <text x="360" y="225" text-anchor="middle" class="notetext">is the body valid? (VineJS)</text>
+
+  <!-- 3 -->
+  <path d="M360 262 H558" class="msg" marker-end="url(#a)"/>
+  <text x="460" y="254" text-anchor="middle" class="label">3  one transaction</text>
+  <text x="460" y="282" text-anchor="middle" class="code">message + mention + last_activity_at</text>
+
+  <!-- 4 -->
+  <path d="M358 314 H112" class="ret" marker-end="url(#a)"/>
+  <text x="235" y="306" text-anchor="middle" class="label">4  201 Created</text>
+
+  <!-- 5 -->
+  <path d="M360 350 H758" class="push" marker-end="url(#o)"/>
+  <text x="560" y="342" text-anchor="middle" class="label">5  Socket.IO "message:new" to room channel:7</text>
+  <text x="560" y="368" text-anchor="middle" class="code">every online member's tab gets it</text>
+
+  <!-- 6 -->
+  <rect x="632" y="384" width="256" height="72" rx="6" class="note"/>
+  <text x="644" y="403" class="notetext">6  app not visible (AppVisibility), status</text>
+  <text x="644" y="420" class="notetext">is not DND, bob is mentioned →</text>
+  <text x="644" y="437" class="notetext">OS notification "alice: hi @bob"</text>
+  <text x="644" y="451" class="notetext" font-style="italic">(also without a mention, unless mention-only)</text>
+
+  <!-- 7 -->
+  <rect x="842" y="470" width="146" height="56" rx="6" class="note"/>
+  <text x="852" y="489" class="notetext">7  offline: her tabs</text>
+  <text x="852" y="505" class="notetext">are not in the room,</text>
+  <text x="852" y="521" class="notetext">she gets nothing</text>
+
+  <line x1="20" y1="544" x2="980" y2="544" stroke="#93a3b8" stroke-dasharray="2 4"/>
+  <text x="30" y="538" class="sub">later: carol switches to Online</text>
+
+  <!-- 8 -->
+  <path d="M915 578 H362" class="msg" marker-end="url(#a)"/>
+  <text x="640" y="570" text-anchor="middle" class="label">8  PATCH /auth/me  { status: "online" }</text>
+
+  <!-- 9 -->
+  <path d="M360 616 H913" class="push" marker-end="url(#o)"/>
+  <text x="640" y="608" text-anchor="middle" class="label">9  her sockets join her channel rooms, then "ready"</text>
+
+  <!-- 10 -->
+  <path d="M915 654 H362" class="msg" marker-end="url(#a)"/>
+  <text x="640" y="646" text-anchor="middle" class="label">10  GET /channels and /channels/7/messages: catch up</text>
+</svg>

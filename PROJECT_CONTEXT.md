@@ -3,7 +3,7 @@
 > Handoff document for the VPWA semester project.
 > Part 1 is the lecturer's assignment ([kurice/vpwa27 › semestralny-projekt](https://github.com/kurice/vpwa27/tree/main/semestralny-projekt)), translated from Slovak and paraphrased.
 > Part 2 is what our team has built so far, and what is left.
-> Last updated: 2026-11-11.
+> Last updated: 2026-12-05.
 
 ---
 
@@ -230,11 +230,11 @@ The old branches `feat/backend-setup`, `feat/auth`, `feat/messages` and `feat/ch
 | `src-pwa/` | PWA manifest and service worker |
 | `tests/` | 21 `node:test` tests: commands, mentions, notifications |
 | `Dockerfile` | Frontend image for the full Docker setup |
-| `docs/data-model.puml`, `DB.pdf` | Phase 1 logical data model |
+| `../docs/` (repository root) | Phase 2 documentation, diagrams, the Phase 1 model (`data-model-phase1.puml`) and screenshots |
 
 The fake `example-store.ts` from Phase 1 has been removed; all data comes from the backend.
 
-Leftovers from the Quasar starter template that nothing uses: `src/components/EssentialLink.vue`, `src/pages/index/second.vue`. They can be deleted.
+The unused files from the Quasar starter template were deleted on 5 Dec.
 
 ### 2.4 Data model (physical, created by migrations)
 
@@ -259,7 +259,7 @@ Nicknames and emails are unique regardless of letter case (checked at signup).
 - `Notification` and `TypingState` are not stored: they only matter while users are connected and are sent live.
 - `notificationsEnabled` is not stored: browser notification permission is per device. Only `mention_only` is kept.
 
-> ⚠️ The assignment asked for the Phase 1 diagram as **JPEG**. The repo has `.puml` and `.pdf`; confirm a JPEG was submitted. Phase 2 needs a **physical** model diagram of the tables above.
+The physical model diagram of these tables is `docs/data-model.png` (made with dbdiagram.io); the documentation explains each change listed above.
 
 ### 2.5 API
 
@@ -348,14 +348,17 @@ Other choices the spec leaves open (document them in Phase 2):
 2. **Agree on the `/kick` interpretation** (see 2.6).
 3. **Review each other's code.** Commits `5147901` and `7fcb0b0` went to `main` without review. Each of you must be able to explain the whole project, including the parts the other one wrote and the parts AI tools wrote.
 
-**For Phase 2 (due 6 Dec)**
+**For Phase 2 (due 6 Dec)**, status on 5 Dec (branch `docs/phase2-documentation`)
 
-1. **Documentation** (see 1.4): assignment, physical data model with the changes in 2.4, architecture diagram(s), design decisions with a justification per library, at least 5 screenshots.
-2. **Screenshots:** the ones in `quasar-project/screenshots/` (used by the README) show the Phase 1 interface; take new ones.
-3. **PWA check:** installable, service worker caching, behaviour when offline.
-4. **Clean up:** delete the unused starter files (see 2.3).
-5. **Source citations:** comments with links for any code adapted from external sources.
-6. **Submission ZIP:** without `node_modules/`, `dist/` and any `.env` file (see 2.9).
+1. ✅ **Documentation:** [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md): assignment, physical data model (`docs/data-model.png`) with the changes since Phase 1, two architecture diagrams (`docs/architecture.svg`, `docs/message-flow.svg`), design decisions, libraries, tests, sources. The `/kick` reading defended there: a member's kick is a vote, 3 votes ban.
+2. ⏳ **Screenshots:** `docs/screenshots/01-login.png` … `09-mobile.png`, listed in the documentation, section 9. The README's top image is `03-chat.png`; its "How to Use" section still uses the annotated Phase 1 images in `quasar-project/screenshots/`.
+3. ✅ **PWA:** own BeBe icons (generated from an SVG, replacing the Quasar logo), manifest `short_name` and description fixed; `quasar build -m pwa` succeeds. Offline, the app shell loads; chat data needs the server.
+4. ✅ **Clean up:** unused starter files and two downloaded, uncited icon images deleted.
+5. ✅ **Source citations:** the code comments link the documentation they follow; documentation section 10 lists the sources.
+6. ⏳ **Submission ZIP** with `repo.txt`: without `node_modules/`, `dist/` and any `.env` file (see 2.9).
+7. ⏳ **Pull request** of the branch, reviewed by Mykyta.
+
+Verified on 5 Dec: backend 69/69 tests, frontend 21/21 tests, typecheck, oxlint, PWA build.
 
 **Libraries to justify in the documentation:** Socket.IO (server and client) for real-time delivery; `pg` as the PostgreSQL driver. Everything else came with Quasar or the AdonisJS starter kit. HTTP calls use the browser's `fetch`, so no HTTP library was added. Docker is only a convenience for running the app; it is not part of the app.
 

@@ -13,9 +13,11 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socketdotio&logoColor=white)
 
-<img src="quasar-project/screenshots/main_screen.png" alt="Main screen" width="85%">
+<img src="docs/screenshots/03-chat.png" alt="Main screen" width="85%">
 
 </div>
+
+> 📄 **Project documentation** (assignment, architecture, data model, design decisions, screenshots): [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md)
 
 ---
 
@@ -29,7 +31,7 @@
 - 🟢 **User statuses.** Online, Do Not Disturb, Offline
 - 🔔 **Notifications** while the app is in the background, optionally only for mentions
 - ⏳ **Channel expiry.** A channel without a message for 30 days is removed
-- 🎨 **Themes.** Several color themes
+- 🎨 **Themes.** Light and dark
 - 📱 **Installable PWA** with a service worker
 
 ## 🛠 Tech stack
@@ -151,7 +153,7 @@ Without `-m pwa`, Quasar builds a plain single-page app without the service work
 
 ![Authentication interface](quasar-project/screenshots/login_screen.png)
 
-🔴 Theme switcher — the application supports multiple themes.
+🔴 Theme switcher — switches between the light and the dark theme.
 
 🟡 No account? Register by clicking the link.
 

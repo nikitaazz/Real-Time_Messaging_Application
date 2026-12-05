@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#26364a"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #1d2733; }
+      .group { font-size: 15px; font-weight: 700; fill: #1d2733; }
+      .path { font-size: 12px; fill: #5b6878; font-family: Consolas, Menlo, monospace; }
+      .name { font-size: 13px; font-weight: 600; fill: #1d2733; }
+      .text { font-size: 12px; fill: #3c4856; }
+      .label { font-size: 12px; font-weight: 600; fill: #26364a; paint-order: stroke; stroke: #ffffff; stroke-width: 5px; }
+      .client { fill: #ffffff; stroke: #e0a271; }
+      .server { fill: #ffffff; stroke: #93a3b8; }
+      .line { stroke: #26364a; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect width="1000" height="760" fill="#ffffff"/>
+  <text x="20" y="36" class="title">BeBe: application architecture</text>
+
+  <!-- Client -->
+  <rect x="20" y="60" width="380" height="520" rx="14" fill="#fff6ee" stroke="#d95b00" stroke-width="2"/>
+  <text x="40" y="88" class="group">Client: Quasar 2 PWA (Vue 3, TypeScript)</text>
+  <text x="40" y="106" class="path">quasar-project/  (runs in the browser)</text>
+
+  <rect x="40" y="124" width="340" height="60" rx="8" class="client"/>
+  <text x="54" y="146" class="name">Pages (file-based routes)</text>
+  <text x="54" y="166" class="text">login · registration · main (chat) · settings</text>
+
+  <rect x="40" y="200" width="340" height="60" rx="8" class="client"/>
+  <text x="54" y="222" class="name">Pinia stores (application state)</text>
+  <text x="54" y="242" class="text">auth · channels · messages · typing</text>
+
+  <rect x="40" y="276" width="340" height="52" rx="8" class="client"/>
+  <text x="54" y="297" class="name">services/api.ts</text>
+  <text x="54" y="316" class="text">browser fetch() + login token, ApiError</text>
+
+  <rect x="40" y="340" width="340" height="52" rx="8" class="client"/>
+  <text x="54" y="361" class="name">services/socket.ts + boot/realtime.ts</text>
+  <text x="54" y="380" class="text">socket.io-client, passes events to the stores</text>
+
+  <rect x="40" y="408" width="340" height="60" rx="8" class="client"/>
+  <text x="54" y="430" class="name">services/notifications.ts</text>
+  <text x="54" y="450" class="text">Quasar AppVisibility + Web Notifications API</text>
+
+  <rect x="40" y="484" width="340" height="76" rx="8" class="client"/>
+  <text x="54" y="506" class="name">Service worker + manifest.json</text>
+  <text x="54" y="526" class="text">Workbox (GenerateSW) precaches the app shell;</text>
+  <text x="54" y="544" class="text">the app can be installed</text>
+
+  <!-- Server -->
+  <rect x="600" y="60" width="380" height="520" rx="14" fill="#f3f6fa" stroke="#26364a" stroke-width="2"/>
+  <text x="620" y="88" class="group">Server: AdonisJS 7 (Node.js, TypeScript)</text>
+  <text x="620" y="106" class="path">backend/  (one port: HTTP + WebSocket)</text>
+
+  <rect x="620" y="124" width="340" height="60" rx="8" class="server"/>
+  <text x="634" y="146" class="name">Router  start/routes.ts  (/api/v1)</text>
+  <text x="634" y="166" class="text">middleware: access-token auth, CORS, JSON</text>
+
+  <rect x="620" y="200" width="340" height="60" rx="8" class="server"/>
+  <text x="634" y="222" class="name">Controllers</text>
+  <text x="634" y="242" class="text">auth · profile · channels · members · messages</text>
+
+  <rect x="620" y="276" width="164" height="52" rx="8" class="server"/>
+  <text x="634" y="297" class="name">VineJS validators</text>
+  <text x="634" y="316" class="text">check every input</text>
+  <rect x="796" y="276" width="164" height="52" rx="8" class="server"/>
+  <text x="810" y="297" class="name">Transformers</text>
+  <text x="810" y="316" class="text">shape of API output</text>
+
+  <rect x="620" y="340" width="340" height="52" rx="8" class="server"/>
+  <text x="634" y="361" class="name">Services</text>
+  <text x="634" y="380" class="text">channel_access · channel_expiry · mentions</text>
+
+  <rect x="620" y="408" width="340" height="60" rx="8" class="server"/>
+  <text x="634" y="430" class="name">services/ws.ts: Socket.IO server</text>
+  <text x="634" y="450" class="text">rooms channel:{id} and user:{id}; controllers emit</text>
+
+  <rect x="620" y="484" width="340" height="76" rx="8" class="server"/>
+  <text x="634" y="506" class="name">Lucid ORM models</text>
+  <text x="634" y="526" class="text">User · Channel · ChannelUser · Kick · Message</text>
+  <text x="634" y="544" class="text">schema created by 7 migrations</text>
+
+  <!-- REST -->
+  <path d="M380 302 H470 V154 H618" class="line" marker-end="url(#arrow)"/>
+  <text x="545" y="144" text-anchor="middle" class="label">HTTP REST</text>
+  <text x="545" y="174" text-anchor="middle" class="label">JSON, Bearer</text>
+  <text x="430" y="292" text-anchor="middle" class="label">requests</text>
+
+  <!-- WebSocket -->
+  <path d="M382 366 H530 V438 H618" class="line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="456" y="356" text-anchor="middle" class="label">Socket.IO</text>
+  <text x="456" y="384" text-anchor="middle" class="label">(WebSocket)</text>
+  <text x="575" y="428" text-anchor="middle" class="label">events</text>
+
+  <!-- Database -->
+  <path d="M790 562 V630" class="line" marker-end="url(#arrow)"/>
+  <text x="800" y="600" class="label" text-anchor="start">SQL (pg driver)</text>
+  <ellipse cx="790" cy="648" rx="120" ry="16" fill="#e8eef6" stroke="#26364a" stroke-width="2"/>
+  <path d="M670 648 V718 A120 16 0 0 0 910 718 V648" fill="#e8eef6" stroke="#26364a" stroke-width="2"/>
+  <ellipse cx="790" cy="648" rx="120" ry="16" fill="#f3f6fa" stroke="#26364a" stroke-width="2"/>
+  <text x="790" y="690" text-anchor="middle" class="name">PostgreSQL 17</text>
+  <text x="790" y="710" text-anchor="middle" class="text">7 tables (see data model)</text>
+
+  <!-- Docker note -->
+  <rect x="20" y="610" width="560" height="120" rx="10" fill="#ffffff" stroke="#93a3b8" stroke-dasharray="6 5"/>
+  <text x="40" y="638" class="name">Running it: Docker Compose (docker-compose.yml)</text>
+  <text x="40" y="662" class="text">frontend container: quasar dev on :9000</text>
+  <text x="40" y="682" class="text">backend container: AdonisJS on :3333, runs the migrations at start</text>
+  <text x="40" y="702" class="text">db container: PostgreSQL on :5433 (named volume bebe-pgdata)</text>
+  <text x="40" y="722" class="text">Docker only starts the parts; it is not part of the application.</text>
+</svg>

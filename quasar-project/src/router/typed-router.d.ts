@@ -40,7 +40,6 @@ declare module 'vue-router/auto-routes' {
       | '//login'
       | '//main'
       | '//registration'
-      | '//second'
       | '//settings'
     >,
     '//(index)': RouteRecordInfo<
@@ -67,13 +66,6 @@ declare module 'vue-router/auto-routes' {
     '//registration': RouteRecordInfo<
       '//registration',
       '/registration',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '//second': RouteRecordInfo<
-      '//second',
-      '/second',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -112,7 +104,6 @@ declare module 'vue-router/auto-routes' {
         | '//login'
         | '//main'
         | '//registration'
-        | '//second'
         | '//settings'
       views:
         | 'default'
@@ -146,14 +137,6 @@ declare module 'vue-router/auto-routes' {
     'src/pages/index/registration.vue': {
       routes:
         | '//registration'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/index/second.vue': {
-      routes:
-        | '//second'
       views:
         | never
       pathParamNames:

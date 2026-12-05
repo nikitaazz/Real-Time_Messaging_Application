@@ -2,7 +2,7 @@
   "name": "quasar-project",
   "version": "0.0.1",
   "private": true,
-  "description": "A Quasar Project",
+  "description": "BeBe: real-time chat with public and private channels, slash commands and mentions",
   "keywords": [
     "quasar",
     "quasar-app",
