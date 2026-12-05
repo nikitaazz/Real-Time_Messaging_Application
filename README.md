@@ -13,7 +13,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socketdotio&logoColor=white)
 
-<img src="docs/screenshots/03-chat.png" alt="Main screen" width="85%">
+<img src="docs/screenshots/landing.png" alt="BeBe landing page" width="85%">
 
 </div>
 
@@ -23,6 +23,7 @@
 
 ## ✨ Features
 
+- 🔐 **Accounts.** Register, log in and log out; nicknames and emails are unique
 - 📢 **Channels.** Create, join and leave public or private channels; accept or reject invitations
 - ⌨️ **Slash commands.** `/join`, `/invite`, `/revoke`, `/kick`, `/cancel`, `/quit`, `/list`, `/help`
 - 🏷️ **Mentions** with `@nickname`, and the full chat history with infinite scrolling
@@ -33,6 +34,7 @@
 - ⏳ **Channel expiry.** A channel without a message for 30 days is removed
 - 🎨 **Themes.** Light and dark
 - 📱 **Installable PWA** with a service worker
+- 🏠 **Landing page** that introduces the app; logged-in users get back to their chat in one click
 
 ## 🛠 Tech stack
 
@@ -48,6 +50,25 @@
 | Quality | oxlint + oxfmt and `node:test` (frontend), ESLint + Prettier and Japa tests (backend) |
 
 > Built as a project for the VPWA (Progressive Web Applications) course.
+
+## 📁 Project Structure
+
+```
+├── quasar-project/      Frontend: Quasar PWA (pages, Pinia stores, services, tests)
+├── backend/             Backend: AdonisJS REST API, Socket.IO, migrations, Japa tests
+├── docs/                Documentation, architecture diagrams, data model, screenshots
+└── docker-compose.yml   Runs the frontend, the API and PostgreSQL together
+```
+
+## 📋 Requirements
+
+| To | You need |
+|---|---|
+| Run everything in Docker | [Docker Desktop](https://www.docker.com/products/docker-desktop/), running |
+| Develop without Docker for the app | [Node.js](https://nodejs.org/) 22 (22.12 or later), 24, or 26 and later, [pnpm](https://pnpm.io/), and Docker Desktop for the database |
+
+Node.js 25 and newer no longer include Corepack, so install pnpm with
+`npm install -g pnpm`.
 
 ## 🚀 How to Run
 
@@ -149,7 +170,28 @@ pnpm exec quasar build -m pwa
 
 Without `-m pwa`, Quasar builds a plain single-page app without the service worker.
 
+### 5. Run the Tests
+
+Frontend, from the `quasar-project` directory:
+
+```bash
+node --test tests/*.test.mjs   # command parsing, mentions, notification rules
+pnpm run typecheck
+```
+
+Backend, from the `backend` directory, with the database running:
+
+```bash
+node ace test                  # functional and unit tests, on the separate bebe_test database
+pnpm run typecheck
+pnpm run lint
+```
+
 ## 📖 How to Use
+
+Open **http://localhost:9000**. The landing page (pictured at the top)
+introduces BeBe: choose **Create account** or **Log in**. If you are already
+logged in, it greets you and **Open chat** takes you back to your channels.
 
 ![Authentication interface](quasar-project/screenshots/login_screen.png)
 
@@ -165,7 +207,7 @@ Without `-m pwa`, Quasar builds a plain single-page app without the service work
 Manage your channels in one place. Click the **+** button to create public or private channels. Join or leave channels and accept or reject invitations.
 
 🔵 Chat Window
-View your message history and communicate with other channel members.
+View your message history and communicate with other channel members. Scroll up to load older messages. Messages that mention you (`@nickname`) are highlighted. When someone is typing, their name appears above the command line; click it to watch their draft as they write.
 
 🟡 Command Line
 Use commands to manage channels and members, or type a message to send it directly to the chat.
@@ -196,3 +238,9 @@ Enable notifications to be told about new messages while BeBe is in the backgrou
 
 🔴 Test Notification
 Send a test notification to check whether notifications are working correctly.
+
+## 👥 Authors
+
+**Zakharii Okseniuk** and **Mykyta Nosenko**, VPWA (Progressive Web Applications) course project, 2026.
+
+The full project documentation (assignment, architecture, data model, design decisions, screenshots) is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
