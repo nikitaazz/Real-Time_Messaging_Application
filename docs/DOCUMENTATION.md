@@ -370,8 +370,8 @@ access, live messages, statuses (including Offline) and typing.
 
 ![Registration](screenshots/02-registration.png)
 
-**Chat:** channel list, messages and the command line; a message that mentions
-the user is highlighted.
+**Chat:** channel list, message history, the command line with the list of
+commands, and the channel's members.
 
 ![Chat](screenshots/03-chat.png)
 
@@ -380,15 +380,18 @@ the list.
 
 ![Invitation](screenshots/04-invitation.png)
 
-**Typing indicator:** clicking the name shows the draft as it is being written.
+**Typing indicator:** "zebe is typing…" above the command line. Clicking the
+name opens zebe's draft, updated with every key press.
 
 ![Typing indicator and live draft](screenshots/05-typing.png)
 
-**Channel members** with their statuses (`/list`).
+**Channel members:** the output of `/list` and the member panel, each member
+with their status.
 
 ![Members](screenshots/06-members.png)
 
-**Notification** while the app is in the background.
+**Notification:** a Windows notification with the sender, the channel and the
+message, shown while BeBe was in the background.
 
 ![Notification](screenshots/07-notification.png)
 
@@ -396,7 +399,7 @@ the list.
 
 ![Settings](screenshots/08-settings.png)
 
-**Phone layout**
+**Phone layout:** messages that mention the user (`@jinn`) are highlighted.
 
 ![Phone layout](screenshots/09-mobile.png)
 

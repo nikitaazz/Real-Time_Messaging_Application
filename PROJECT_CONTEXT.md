@@ -351,7 +351,7 @@ Other choices the spec leaves open (document them in Phase 2):
 **For Phase 2 (due 6 Dec)**, status on 5 Dec (branch `docs/phase2-documentation`)
 
 1. ✅ **Documentation:** [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md): assignment, physical data model (`docs/data-model.png`) with the changes since Phase 1, two architecture diagrams (`docs/architecture.svg`, `docs/message-flow.svg`), design decisions, libraries, tests, sources. The `/kick` reading defended there: a member's kick is a vote, 3 votes ban.
-2. ⏳ **Screenshots:** `docs/screenshots/01-login.png` … `09-mobile.png`, listed in the documentation, section 9. The README's top image is `03-chat.png`; its "How to Use" section still uses the annotated Phase 1 images in `quasar-project/screenshots/`.
+2. ✅ **Screenshots:** `docs/screenshots/01-login.png` … `09-mobile.png`, shown in the documentation, section 9. `01` and `02` were taken before the dark-theme link fix (`10eb0f0`). The README's top image is `03-chat.png`; its "How to Use" section still uses the annotated Phase 1 images in `quasar-project/screenshots/`.
 3. ✅ **PWA:** own BeBe icons (generated from an SVG, replacing the Quasar logo), manifest `short_name` and description fixed; `quasar build -m pwa` succeeds. Offline, the app shell loads; chat data needs the server.
 4. ✅ **Clean up:** unused starter files and two downloaded, uncited icon images deleted.
 5. ✅ **Source citations:** the code comments link the documentation they follow; documentation section 10 lists the sources.
