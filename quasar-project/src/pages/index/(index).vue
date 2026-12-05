@@ -57,6 +57,23 @@
           Messages arrive instantly, @mentions make sure nothing gets missed,
           and one command line does the rest.
         </p>
+        <!-- Logged in: who you are, before the way back into the chat -->
+        <div v-if="auth.user" class="landing-welcome">
+          <span class="landing-welcome-avatar">
+            {{ auth.user.nickName.charAt(0).toUpperCase() }}
+            <span
+              class="landing-welcome-status"
+              :class="`status-${auth.user.status}`"
+            />
+          </span>
+          <span class="landing-welcome-text">
+            <span class="landing-welcome-line">
+              Welcome back,
+              <strong>{{ auth.user.nickName }}</strong>
+            </span>
+            <small>{{ STATUS_LABELS[auth.user.status] }}</small>
+          </span>
+        </div>
         <div class="landing-cta">
           <template v-if="auth.isLoggedIn">
             <q-btn
@@ -68,9 +85,6 @@
               icon-right="arrow_forward"
               to="/main"
             />
-            <span class="landing-welcome"
-              >Welcome back, <strong>{{ auth.user?.nickName }}</strong></span
-            >
           </template>
           <template v-else>
             <q-btn
@@ -271,7 +285,7 @@
 
 <script setup lang="ts">
 import { useTheme } from "@/composables/useTheme";
-import { useAuthStore } from "@/stores/auth";
+import { STATUS_LABELS, useAuthStore } from "@/stores/auth";
 
 const { isDark, toggleTheme } = useTheme();
 const auth = useAuthStore();
@@ -473,12 +487,63 @@ const commands = [
   margin-top: 32px;
 }
 
+/* "Welcome back, ed" for a logged-in user, above the Open chat button */
 .landing-welcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  padding: 10px 20px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px #3c281412;
+}
+
+.landing-welcome-avatar {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.landing-welcome-status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+}
+
+.landing-welcome-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.landing-welcome-line {
   color: var(--muted);
 }
 
-.landing-welcome strong {
+.landing-welcome-line strong {
   color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.landing-welcome-text small {
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .landing-points {
