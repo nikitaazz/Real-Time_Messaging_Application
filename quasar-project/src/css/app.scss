@@ -56,6 +56,14 @@ body {
   color: var(--ink);
 }
 
+// Quasar places menus at the end of <body> with a white background of their
+// own, while the text color follows the theme; without this, a menu in the
+// dark theme shows light text on white (e.g. the status menu)
+.q-menu {
+  background: var(--surface);
+  color: var(--ink);
+}
+
 .q-field--outlined .q-field__control {
   border-radius: 9px;
 }
